@@ -1,0 +1,10 @@
+{
+  "services": {
+    "start_cook": {
+      "service": "mdi:play"
+    },
+    "stop_cook": {
+      "service": "mdi:stop"
+    }
+  }
+}

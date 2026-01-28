@@ -303,6 +303,12 @@
       "config_flow": true,
       "iot_class": "cloud_push"
     },
+    "anova_oven": {
+      "name": "Anova Precision Oven",
+      "integration_type": "hub",
+      "config_flow": true,
+      "iot_class": "cloud_push"
+    },
     "anthemav": {
       "name": "Anthem A/V Receivers",
       "integration_type": "hub",

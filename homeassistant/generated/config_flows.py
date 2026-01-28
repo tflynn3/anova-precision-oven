@@ -53,6 +53,7 @@ FLOWS = {
         "androidtv",
         "androidtv_remote",
         "anova",
+        "anova_oven",
         "anthemav",
         "anthropic",
         "aosmith",

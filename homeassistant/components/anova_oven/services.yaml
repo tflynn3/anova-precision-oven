@@ -1,0 +1,52 @@
+start_cook:
+  fields:
+    device_id:
+      required: true
+      selector:
+        text:
+    temperature:
+      required: true
+      selector:
+        number:
+          min: 25
+          max: 250
+          step: 1
+          unit_of_measurement: "°C"
+    steam_percentage:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+    fan_speed:
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+    timer_seconds:
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 86400
+          step: 1
+          unit_of_measurement: "s"
+    probe_target_temperature:
+      selector:
+        number:
+          min: 25
+          max: 250
+          step: 1
+          unit_of_measurement: "°C"
+
+stop_cook:
+  fields:
+    device_id:
+      required: true
+      selector:
+        text:

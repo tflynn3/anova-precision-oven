@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Anova Precision Oven",
+        "description": "Enter your Anova refresh token. To get this token:\n\n1. Go to https://oven.anovaculinary.com and log in\n2. Open DevTools (F12) > Application > IndexedDB\n3. Find firebaseLocalStorageDB > firebaseLocalStorage\n4. Copy the refreshToken value\n\nSee {docs_url} for detailed instructions.",
+        "data": {
+          "refresh_token": "Refresh Token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Anova Precision Oven",
+        "description": "Your Anova token has expired. Please enter a new refresh token to continue.\n\nSee {docs_url} for instructions on how to obtain the token.",
+        "data": {
+          "refresh_token": "Refresh Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "no_devices": "No ovens found on this account",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dry_bulb_temperature": {
+        "name": "Dry bulb temperature"
+      },
+      "wet_bulb_temperature": {
+        "name": "Wet bulb temperature"
+      },
+      "probe_temperature": {
+        "name": "Probe temperature"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "cooking_state": {
+        "name": "Cooking state",
+        "state": {
+          "idle": "Idle",
+          "preheating": "Preheating",
+          "cooking": "Cooking",
+          "done": "Done",
+          "paused": "Paused"
+        }
+      },
+      "cooking_mode": {
+        "name": "Cooking mode",
+        "state": {
+          "idle": "Idle",
+          "dry": "Dry",
+          "steam": "Steam",
+          "sous_vide": "Sous vide",
+          "combo": "Combo"
+        }
+      },
+      "fan_speed": {
+        "name": "Fan speed"
+      },
+      "steam_percentage": {
+        "name": "Steam level"
+      },
+      "timer_remaining": {
+        "name": "Timer remaining"
+      }
+    }
+  },
+  "services": {
+    "start_cook": {
+      "name": "Start cook",
+      "description": "Start cooking with the specified settings.",
+      "fields": {
+        "device_id": {
+          "name": "Device ID",
+          "description": "The ID of the oven to control."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "Target temperature in Celsius (25-250)."
+        },
+        "steam_percentage": {
+          "name": "Steam percentage",
+          "description": "Steam level (0-100). 0 for dry, 100 for full steam."
+        },
+        "fan_speed": {
+          "name": "Fan speed",
+          "description": "Fan speed percentage (0-100)."
+        },
+        "timer_seconds": {
+          "name": "Timer",
+          "description": "Cook timer in seconds. 0 for no timer."
+        },
+        "probe_target_temperature": {
+          "name": "Probe target temperature",
+          "description": "Target internal temperature when using probe."
+        }
+      }
+    },
+    "stop_cook": {
+      "name": "Stop cook",
+      "description": "Stop the current cooking session.",
+      "fields": {
+        "device_id": {
+          "name": "Device ID",
+          "description": "The ID of the oven to control."
+        }
+      }
+    }
+  }
+}

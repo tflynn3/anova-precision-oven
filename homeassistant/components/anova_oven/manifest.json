@@ -1,0 +1,9 @@
+{
+  "domain": "anova_oven",
+  "name": "Anova Precision Oven",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/bogd/anova-oven-api",
+  "iot_class": "cloud_push",
+  "requirements": []
+}
